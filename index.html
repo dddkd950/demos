@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>الديموهات</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#0b0b0f;color:#eee;margin:0;padding:40px 20px}h1{color:#d4af37;font-size:22px}a{color:#8ab4f8;display:block;padding:8px 0;text-decoration:none}small{color:#888}</style></head>
+<body><h1>قائمة الديموهات</h1><div id="list"></div><small>روابط مباشرة: /&lt;slug&gt;/</small>
+<script>
+fetch('demos.json').then(r=>r.json()).then(d=>{const l=document.getElementById('list');d.forEach(x=>{const a=document.createElement('a');a.href=x.slug+'/';a.textContent=x.name+' — '+x.slug;l.appendChild(a)})}).catch(()=>{document.getElementById('list').textContent='لا توجد قائمة بعد'});
+</script></body></html>
